@@ -85,5 +85,6 @@ the RopRequest.The method's return Class must be RopResponse.
 api is repare for service.
 ## write client code
   client just send the corresponding HTTP request using like following:
+
 	http://serverHost?param1=value1&param2=value2...
 d ddd

@@ -83,7 +83,7 @@ the RopRequest.The method's return Class must be RopResponse.
 
   So far web have finished the rest api.We start the web container，the rest 
 api is repare for service.
-## write client code
+# write client code
   client just send the corresponding HTTP request using like following:
 
 	http://serverHost?param1=value1&param2=value2...

@@ -90,20 +90,21 @@ api is repare for service.
   The serverHost url is the ROP running server' url.now the key point is the 
 parameter list which contains twoparts:
   one part is the system level parameters:
-	No	parmName	paramType	required 	desc
-	1.	method	        String	        Y	API method name(sample.user.add)
-	2.	appKey	        String	        Y	design to application's appKey，you can define in           
-							rop.appSecret.properties which is in classpath.
-	3.	v	            String	        Y	API version，now only support:1.0。
-	4.	sign	        String	        Y	API parameters's sing，Use SHA1 encryption algorithm
-	5.	sessionId	    String	        N	use's sessionId.you can provide a rest api so client                            
-                                                       can get it and maintain locally.
-	6.	format	        String	        N	Optional, designated response format. The default XML, 
-							currently  support for an XML format, json
-	7.	locale	        String	        N	locale，such lick cn_ZH,en...
+
+		No	parmName	paramType	required 	desc
+		1.	method	        String	        Y	API method name(sample.user.add)
+		2.	appKey	        String	        Y	design to application's appKey，you can define in rop.appSecret.properties which is in classpath.
+		3.	v	            String	        Y	API version，now only support:1.0。
+		4.	sign	        String	        Y	API parameters's sing，Use SHA1 encryption algorithm
+		5.	sessionId	    String	        N	use's sessionId.you can provide a rest api so client can get it and maintain locally.
+		6.	format	        String	        N	Optional, designated response format. The default XML, currently  support for an XML format, json
+		7.	locale	        String	        N	locale，such lick cn_ZH,en...
+
   How to sign the parameter just see:Sign the parameters.
+
   the other part is the application level parameters,different from rest api.in 
 the sample,we have three app parameters:
+
 * userName String 
 * password String
 * salary float

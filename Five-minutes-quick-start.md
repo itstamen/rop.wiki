@@ -2,7 +2,6 @@
   We need to create new account through Rop framework.
 # Step
   ## Step 1:create the rop request of create new user:
- `
   package com.stamen.sample.rop.request;
 
   import com.stamen.rop.RopRequest;
@@ -26,11 +25,12 @@
     
     //getter and setter...
  }
-`
+
   The ①、② and ③ is the JSR 303 annotation,ROP use the JSR 303 to validate the request data.If the request data
 is invalid ,ROP will generate the standard error respone(see the ROP error system for detail).
  ## Step 2:create rop response of create new user
-`
+
+
 package com.stamen.sample.rop;
 
 import com.stamen.rop.RopResponse;
@@ -47,10 +47,9 @@ public class CreateUserResponse implements RopResponse{
     private String createTime;
    //getter and setter...
 }
-`
+
    The ① is the JAXB annotation,ROP use the JAXB to marshaller respone to corresponding format respone message.currently ROP supoort xml and json format message.
   ## Step 3:create the rop rest service:
-`
 package com.stamen.sample.rop;
 
 import com.stamen.rop.ApiMethod;
@@ -70,7 +69,7 @@ public class UserRestService {
         return response;
     }
 }
-`
+
    The last thing we need to to is create Rest service to handle the rest request and return respone.
    First in the ① ，we put the @Service to make the UserRestService be a Spring Bean,so ROP can scan for candidate api handler.Secondly,create a rest api handler method which is addUser,the method 's input parameter must extends from the RopRequest.The method's return Class must be RopResponse.
    So far web have finished the rest api.We start the web container，the rest api is repare for service.

@@ -108,6 +108,73 @@ parameter list which contains twoparts:
   the other part is the application level parameters,different from rest api.in 
 the sample,we have three app parameters:
 
-* userName String 
-* password String
-* salary float
+	userName String 
+	password String
+	salary float
+
+We write client code:
+
+
+	package com.stamen.sample.rop;
+
+	import com.stamen.rop.validation.DefaultRopValidator;
+	import org.springframework.util.LinkedMultiValueMap;
+	import org.springframework.util.MultiValueMap;
+	import org.springframework.web.client.RestTemplate;
+	import java.util.ArrayList;
+
+	public class UserRestServiceClient {
+
+		public static void main(String[] args) {
+			RestTemplate restTemplate = new RestTemplate();
+			MultiValueMap<String, String> form = new LinkedMultiValueMap<String, String>();
+			form.add("method", "sample.user.add");//<--Specified method api name
+			form.add("appKey", "00001");//<--now the rop.appSecret.properties only 
+										//defined two appKey the other is 00002.
+			form.add("v", "1.0");
+
+			form.add("sessionId", "test");//must be the valid sessionId 
+			form.add("format", "xml");
+			form.add("locale", "en");
+
+			form.add("userName", "tomson");
+			form.add("password", "123456");
+			form.add("salary", "2,500.00");
+	 
+			//sign the parameters,the "abcdeabcdeabcdeabcdeabcde" is secret of the 
+			//"00001" appKey
+			String sign = DefaultRopValidator.sign(new ArrayList<String>(
+							 form.keySet()), form.toSingleValueMap(),
+							 "abcdeabcdeabcdeabcdeabcde");
+
+			form.add("sign", sign);
+
+			String response = restTemplate.postForObject(
+					"http://localhost:9080/router", form, String.class);
+			System.out.println("response:\n" + response);
+		}
+	}
+
+the respone xml is:
+
+	<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+	<sampleRopResponse1 createTime="20120101010101" userId="1"/>
+
+If you change the format to "json" ,then the respone message is :
+
+	{"sampleRopResponse1":{"userId":"1","createTime":"20120101010101"}}
+
+If you make the "salary" parameter mistake eg."FFFF", the the error response is:
+
+
+	<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+	<error solution="Invalid Arguments" message="Invalid Arguments " code="34">
+		<subErrors>
+			<subError>
+				<code>isv.parameters-mismatch:salary-and-aaa0</code>
+				<message>incoming parameter salary and aaa0 does not match, both 
+
+	have a certain correspondence between</message>
+			</subError>
+		</subErrors>
+	</error>

@@ -75,9 +75,11 @@ format message.
 	}
   The last thing we need to to is create Rest service to handle the rest 
 request and return respone.
+
   First in the ① ，we put the @Service to make the UserRestService be a Spring 
 Bean,so ROP can scan for candidate api handler.Secondly,create a rest api 
-  handler method which is addUser,the method 's input parameter must extends from 
+handler method which is addUser,the method 's input parameter must extends from 
 the RopRequest.The method's return Class must be RopResponse.
+
   So far web have finished the rest api.We start the web container，the rest 
 api is repare for service.

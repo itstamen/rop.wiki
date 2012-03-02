@@ -2,7 +2,8 @@
   We need to create new account through Rop framework.
 # Step
   ## Step 1:create the rop request of create new user:
-`  package com.stamen.sample.rop.request;
+`  
+package com.stamen.sample.rop.request;
 
   import com.stamen.rop.RopRequest;
   import org.springframework.format.annotation.NumberFormat;

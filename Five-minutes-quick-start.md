@@ -1,7 +1,7 @@
-# case descripton
+#case descripton
   We need to create new account through Rop framework.
-# Step
-  ## Step 1:create the rop request of create new user:
+#Step
+  ##Step 1:create the rop request of create new user:
 
         package com.stamen.sample.rop.request;
 
@@ -30,4 +30,5 @@
    The ①、② and ③ is the JSR 303 annotation,ROP use the JSR 303 to validate 
 the request data.If the request datais invalid ,ROP will generate the standard 
 error respone(see the ROP error system for detail).
- ## Step 2:create rop response of create new user
+
+Step 2:create rop response of create new user

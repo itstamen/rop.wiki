@@ -52,3 +52,32 @@ The ① is the JAXB annotation,ROP use the JAXB to marshaller respone to
 corresponding format respone message.currently ROP supoort xml and json 
 format message.
 ## Step 3:create the rop rest service:
+	package com.stamen.sample.rop;
+
+	import com.stamen.rop.ApiMethod;
+	import com.stamen.sample.rop.request.CreateUserRequest;
+	import com.stamen.sample.rop.response.CreateUserResponse;
+	import org.springframework.stereotype.Service;
+
+	@Service//① Let it be a Spring Bean
+	public class UserRestService {
+
+		@ApiMethod("sample.user.add")//② Let this method service the 
+
+	sample.user.add method
+		public RopResponse addUser(CreateUserRequest request) {
+			CreateUserResponse response = new CreateUserResponse();
+			//add creaet new user here...
+			response.setCreateTime("20120101010101");
+			response.setUserId("1");
+			return response;
+		}
+	}
+  The last thing we need to to is create Rest service to handle the rest 
+request and return respone.
+  First in the ① ，we put the @Service to make the UserRestService be a Spring 
+Bean,so ROP can scan for candidate api handler.Secondly,create a rest api 
+  handler method which is addUser,the method 's input parameter must extends from 
+the RopRequest.The method's return Class must be RopResponse.
+  So far web have finished the rest api.We start the web container，the rest 
+api is repare for service.

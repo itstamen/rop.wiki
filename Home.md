@@ -18,7 +18,7 @@ You just use the @ApiMethod to make the bean's method to be a service handler:
 	
        @Service
 	public class UserRestService {    
-		@ApiMethod("sample.user.add")//②指定对应的API方法  
+		**@ApiMethod("sample.user.add")**//define a rest service method
 		public RopResponse addUser(CreateUserRequest request) {  
 			CreateUserResponse response = new CreateUserResponse();  
 			//add creaet new user here...  

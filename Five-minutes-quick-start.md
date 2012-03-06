@@ -4,9 +4,9 @@
 #Create a rest api:
 ## Step 1:create the rop request of create new user:
 
-        package com.stamen.sample.rop.request;
+        package com.sample.rop.request;
 
-	import com.stamen.rop.RopRequest;
+	import com.sample.rop.RopRequest;
 	import org.springframework.format.annotation.NumberFormat;
 	import javax.validation.constraints.DecimalMax;
 	import javax.validation.constraints.DecimalMin;
@@ -33,9 +33,9 @@ the request data.If the request datais invalid ,ROP will generate the standard
 error respone(see the ROP error system for detail).
 
 ## Step 2:create rop response of create new user
-	package com.stamen.sample.rop;
+	package com.sample.rop;
 
-	import com.stamen.rop.RopResponse;
+	import com.rop.RopResponse;
 	import javax.xml.bind.annotation.XmlAccessType;
 	import javax.xml.bind.annotation.XmlAccessorType;
 	import javax.xml.bind.annotation.XmlAttribute;
@@ -53,11 +53,11 @@ The ① is the JAXB annotation,ROP use the JAXB to marshaller respone to
 corresponding format respone message.currently ROP supoort xml and json 
 format message.
 ## Step 3:create the rop rest service:
-	package com.stamen.sample.rop;
+	package com.sample.rop;
 
-	import com.stamen.rop.ApiMethod;
-	import com.stamen.sample.rop.request.CreateUserRequest;
-	import com.stamen.sample.rop.response.CreateUserResponse;
+	import com.rop.ApiMethod;
+	import com.sample.rop.request.CreateUserRequest;
+	import com.sample.rop.response.CreateUserResponse;
 	import org.springframework.stereotype.Service;
 
 	@Service//① Let it be a Spring Bean
@@ -116,9 +116,9 @@ the sample,we have three app parameters:
 We write client code:
 
 
-	package com.stamen.sample.rop;
+	package com.sample.rop;
 
-	import com.stamen.rop.validation.DefaultRopValidator;
+	import com.rop.validation.DefaultRopValidator;
 	import org.springframework.util.LinkedMultiValueMap;
 	import org.springframework.util.MultiValueMap;
 	import org.springframework.web.client.RestTemplate;

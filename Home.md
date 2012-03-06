@@ -1,6 +1,8 @@
 Welcome to the rop wiki.Rop is the most simple rest service framework base on Spring MVC 3.0.
 You can use it to build you EBS like the TOP(Taobao open platform)
+
         http://localhost?method=user.get&format=xml&...
+
 You will get the xml format just like:
 
         <?xml version="1.0" encoding="utf-8" standalone="yes"?>  

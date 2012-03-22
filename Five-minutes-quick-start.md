@@ -63,7 +63,7 @@ format message.
 	@Service//① Let it be a Spring Bean
 	public class UserRestService {
 
-		@ApiMethod("sample.user.add")//② Let this method service the 
+		@ApiMethod("user.add")//② Let this method service the 
 
 	sample.user.add method
 		public RopResponse addUser(CreateUserRequest request) {
@@ -180,7 +180,7 @@ the sampel rop service is repare for service.
 # write client code
   client just send the corresponding HTTP request using like following:
 
-	http://serverHost?param1=value1&param2=value2...
+	http://localhost:8088/router?method=user.add&param2=value2...
   The serverHost url is the ROP running server' url.now the key point is the 
 parameter list which contains twoparts:
   one part is the system level parameters:

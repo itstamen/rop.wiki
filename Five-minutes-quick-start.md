@@ -82,8 +82,101 @@ Bean,so ROP can scan for candidate api handler.Secondly,create a rest api
 handler method which is addUser,the method 's input parameter must extends from 
 the RopRequest.The method's return Class must be RopResponse.
 
-  So far web have finished the rest api.We start the web container，the rest 
-api is repare for service.
+## Step 4:write the appKey secret file (in rop-sample\src\main\resources\rop.appSecret.properties):
+		00001=abcdeabcdeabcdeabcdeabcde
+		00002=abcdeabcdeabcdeabcdeaaaaa
+
+## Step 5:write the spring config os rop-sampe:
+		<?xml version="1.0" encoding="UTF-8" ?>
+		<beans xmlns="http://www.springframework.org/schema/beans"
+			   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+			   xmlns:context="http://www.springframework.org/schema/context"
+			   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.1.xsd
+			http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.1.xsd">
+
+			<!--① 扫描Web类包-->
+			<context:component-scan base-package="com.rop.sample">
+				<!-- 假设所有的服务方法都放在rop包下-->
+				<context:include-filter type="annotation" expression="org.springframework.stereotype.Service"/>
+			</context:component-scan>
+		</beans>
+
+## Step 6:write web.xml of rop-sampe:
+		<?xml version="1.0" encoding="UTF-8"?>
+		<web-app xmlns="http://java.sun.com/xml/ns/javaee"
+				 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+				 xsi:schemaLocation="http://java.sun.com/xml/ns/javaee
+				  http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"
+				 version="2.5">
+			<context-param>
+				<param-name>contextConfigLocation</param-name>
+				<param-value>
+					classpath*:sampleRopApplicationContext.xml
+				</param-value>
+			</context-param>
+
+			<filter>
+				<filter-name>characterEncodingFilter</filter-name>
+				<filter-class>
+					org.springframework.web.filter.CharacterEncodingFilter
+				</filter-class>
+				<init-param>
+					<param-name>encoding</param-name>
+					<param-value>UTF-8</param-value>
+				</init-param>
+				<init-param>
+					<param-name>forceEnCoding</param-name>
+					<param-value>true</param-value>
+				</init-param>
+			</filter>
+			<filter-mapping>
+				<filter-name>characterEncodingFilter</filter-name>
+				<url-pattern>/*</url-pattern>
+			</filter-mapping>
+
+			<listener>
+				<listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+			</listener>
+			<listener>
+				<listener-class>org.springframework.web.util.Log4jConfigListener</listener-class>
+			</listener>
+
+			<!--ROPsalk-->
+			<servlet>
+				<servlet-name>rop</servlet-name>
+				<servlet-class>
+					com.rop.RopServlet
+				</servlet-class>
+				<!--可通过如下初始化参数配置ROP的个性化信息，以下是内置默认的匹配-->
+		<!--        <init-param>
+					<param-name>sessionCheckerImpl</param-name>
+					<param-value>com.rop.validation.DefaultSessionChecker</param-value>
+				</init-param>
+				<init-param>
+					<param-name>appSecretManagerImpl</param-name>
+					<param-value>com.rop.validation.FileBaseAppSecretManager</param-value>
+				</init-param>-->
+				<init-param>
+					<param-name>ropErrorBaseName</param-name>
+					<param-value>i18n/rop/serviceError</param-value>
+				</init-param>
+				<load-on-startup>2</load-on-startup>
+			</servlet>
+
+			<servlet-mapping>
+				<servlet-name>rop</servlet-name>
+				<url-pattern>/router</url-pattern>
+			</servlet-mapping>
+
+			<welcome-file-list>
+				<welcome-file>index.html</welcome-file>
+			</welcome-file-list>
+		</web-app>
+
+
+     So far web have finished the rest api.We start the web container using:
+     mvn jetty:run
+the sampel rop service is repare for service.
 # write client code
   client just send the corresponding HTTP request using like following:
 
@@ -151,7 +244,7 @@ We write client code:
 			form.add("sign", sign);
 
 			String response = restTemplate.postForObject(
-					"http://localhost:9080/router", form, String.class);
+					"http://localhost:8088/router", form, String.class);
 			System.out.println("response:\n" + response);
 		}
 	}

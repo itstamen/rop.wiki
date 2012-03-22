@@ -4,7 +4,7 @@
 #Create a rest api:
 ## Step 1:create the rop request of create new user:
 
-        package com.sample.rop.request;
+        package com.rop.sample.request;
 
 	import com.sample.rop.RopRequest;
 	import org.springframework.format.annotation.NumberFormat;
@@ -53,7 +53,7 @@ The ① is the JAXB annotation,ROP use the JAXB to marshaller respone to
 corresponding format respone message.currently ROP supoort xml and json 
 format message.
 ## Step 3:create the rop rest service:
-	package com.sample.rop;
+	package com.rop.sample.rop;
 
 	import com.rop.ApiMethod;
 	import com.sample.rop.request.CreateUserRequest;

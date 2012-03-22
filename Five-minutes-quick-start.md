@@ -6,7 +6,7 @@
 
         package com.rop.sample.request;
 
-	import com.sample.rop.RopRequest;
+	import com.rop.RopRequest;
 	import org.springframework.format.annotation.NumberFormat;
 	import javax.validation.constraints.DecimalMax;
 	import javax.validation.constraints.DecimalMin;
@@ -33,7 +33,7 @@ the request data.If the request datais invalid ,ROP will generate the standard
 error respone(see the ROP error system for detail).
 
 ## Step 2:create rop response of create new user
-	package com.sample.rop;
+	package com.rop.sample;
 
 	import com.rop.RopResponse;
 	import javax.xml.bind.annotation.XmlAccessType;
@@ -53,7 +53,7 @@ The ① is the JAXB annotation,ROP use the JAXB to marshaller respone to
 corresponding format respone message.currently ROP supoort xml and json 
 format message.
 ## Step 3:create the rop rest service:
-	package com.rop.sample.rop;
+	package com.rop.sample;
 
 	import com.rop.ApiMethod;
 	import com.sample.rop.request.CreateUserRequest;
@@ -116,7 +116,7 @@ the sample,we have three app parameters:
 We write client code:
 
 
-	package com.sample.rop;
+	package com.rop.sample;
 
 	import com.rop.validation.DefaultRopValidator;
 	import org.springframework.util.LinkedMultiValueMap;

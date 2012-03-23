@@ -66,12 +66,18 @@ format message.
 		@ApiMethod("user.add")//② Let this method service the 
 
 	sample.user.add method
+		@ApiMethod("user.add")//② Let this method service the sample.user.add method
 		public RopResponse addUser(CreateUserRequest request) {
-			CreateUserResponse response = new CreateUserResponse();
-			//add creaet new user here...
-			response.setCreateTime("20120101010101");
-			response.setUserId("1");
-			return response;
+			if(reservesUserNames.contains(request.getUserName())){ //如果注册的用户是预留的帐号，则返回错误的报文
+				return new ServiceErrorResponse(
+						request.getMethod(), USER_NAME_RESERVED,request.getLocale(),request.getUserName());
+			}else{
+				CreateUserResponse response = new CreateUserResponse();
+				//add creaet new user here...
+				response.setCreateTime("20120101010101");
+				response.setUserId("1");
+				return response;
+			}
 		}
 	}
   The last thing we need to to is create Rest service to handle the rest 

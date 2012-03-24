@@ -88,7 +88,8 @@ Bean,so ROP can scan for candidate api handler.Secondly,create a rest api
 handler method which is addUser,the method 's input parameter must extends from 
 the RopRequest.The method's return Class must be RopResponse.
 
-## Step 4:write the appKey secret file (in rop-sample\src\main\resources\rop.appSecret.properties):
+## Step 4:write the appKey secret file 
+  we put the appKey secret file in rop-sample\src\main\resources\rop.appSecret.properties,defined two test appKey:
 		00001=abcdeabcdeabcdeabcdeabcde
 		00002=abcdeabcdeabcdeabcdeaaaaa
 

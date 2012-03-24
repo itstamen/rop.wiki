@@ -181,7 +181,7 @@ the RopRequest.The method's return Class must be RopResponse.
 
 
      So far web have finished the rest api.We start the web container using:
-     mvn jetty:run
+       mvn jetty:run
 the sampel rop service is repare for service.
 # write client code
   client just send the corresponding HTTP request using like following:

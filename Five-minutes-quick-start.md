@@ -90,6 +90,7 @@ the RopRequest.The method's return Class must be RopResponse.
 
 ## Step 4:write the appKey secret file 
   we put the appKey secret file in rop-sample\src\main\resources\rop.appSecret.properties,defined two test appKey:
+
 		00001=abcdeabcdeabcdeabcdeabcde
 		00002=abcdeabcdeabcdeabcdeaaaaa
 
